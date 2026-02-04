@@ -1,0 +1,41 @@
+{
+  "name": "gh-tracker-mcp",
+  "description": "STDIO MCP server to track GitHub repo updates with Gist checkpoints (Cherry Studio-ready).",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/limymy/gh-tracker-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/limymy/gh-tracker-mcp/issues"
+  },
+  "homepage": "https://github.com/limymy/gh-tracker-mcp#readme",
+  "keywords": ["mcp", "model-context-protocol", "github", "gist", "cherry-studio"],
+  "type": "module",
+  "main": "dist/server.js",
+  "bin": {
+    "gh-tracker-mcp": "bin/gh-tracker-mcp.js"
+  },
+  "files": ["dist", "bin", "README.md", "LICENSE"],
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "smoke": "npm run build && node scripts/smoke-test.mjs",
+    "test": "npm run smoke",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.4"
+  }
+}
